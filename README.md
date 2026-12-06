@@ -5,16 +5,7 @@ Academy of Life and Natural Sciences, Xi'an Jiaotong-Liverpool University.
 
 This repository collects a cDDPM-SparK source snapshot and figures from the SURF brain MRI anomaly-detection project. A healthy-image diffusion model reconstructs an input image; reconstruction residuals provide pixel-level anomaly scores.
 
-```mermaid
-flowchart LR
-    A["Healthy IXI MRI"] --> B["SparK representation learning"]
-    A --> C["Conditioned diffusion training"]
-    B --> C
-    D["BraTS2020 T2 MRI"] --> E["Diffusion reconstruction"]
-    C --> E
-    E --> F["Absolute residual anomaly map"]
-    F --> G["Pixel-level evaluation against tumour masks"]
-```
+![SparK-cDDPM workflow](figures/spark_cddpm_workflow.svg)
 
 ## Recorded benchmark results
 
