@@ -3,18 +3,13 @@
 **First-place project, Summer Undergraduate Research Fellowship (SURF)**  
 Academy of Life and Natural Sciences, Xi'an Jiaotong-Liverpool University.
 
-This repository collects a cDDPM-SparK source snapshot and figures from the SURF brain MRI anomaly-detection project. A healthy-image diffusion model reconstructs an input image; reconstruction residuals provide pixel-level anomaly scores.
+![Award: SURF First Place](https://img.shields.io/badge/Award-SURF%20First%20Place-956413?style=flat-square) ![Model: Diffusion](https://img.shields.io/badge/Model-Diffusion-08776F?style=flat-square) ![Evaluation: 5 folds](https://img.shields.io/badge/Evaluation-5%20folds-525968?style=flat-square)
+
+A diffusion model trained on healthy IXI scans reconstructs T2 brain MRI. Differences between the input and reconstruction highlight possible anomalies. On 369 BraTS 2020 cases, the recorded ensemble achieved **0.595 patient-macro AUPRC** and **0.867 patient-macro AUROC**.
+
+[Results](#recorded-benchmark-results) · [Prediction examples](#qualitative-predictions) · [Data](#data-sources-and-unified-preprocessing) · [Source](source/)
 
 ![SparK-cDDPM workflow](figures/spark_cddpm_workflow.svg)
-
-## Data sources and unified preprocessing
-
-- **IXI T2 (healthy reference scans):** [IXI — Information eXtraction from Images](https://brain-development.org/ixi-dataset/), an EPSRC-funded project (GR/S21533/02), with T2 downloads hosted by Imperial College London. Scans were acquired at Hammersmith Hospital, Guy’s Hospital and the Institute of Psychiatry in London. The source dataset is distributed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
-- **BraTS 2020 T2 (glioma scans and tumour annotations):** [MICCAI BraTS 2020 — official data page](https://www.med.upenn.edu/cbica/brats2020/data.html), hosted by the Center for Biomedical Image Computing and Analytics (CBICA) at the University of Pennsylvania. The scans and annotations come from multiple contributing institutions.
-
-**BraTS citations:** [Menze et al., 2015](https://doi.org/10.1109/TMI.2014.2377694); [Bakas et al., 2017](https://doi.org/10.1038/sdata.2017.117); [Bakas et al., 2018](https://arxiv.org/abs/1811.02629). The official data page also lists the [TCGA-GBM](https://doi.org/10.7937/K9/TCIA.2017.KLXWJJ1Q) and [TCGA-LGG](https://doi.org/10.7937/K9/TCIA.2017.GJQ7R0EF) data citations. We thank the dataset teams and contributing acquisition sites.
-
-**Our SURF workflow:** Healthy IXI T2 scans were used for training; BraTS 2020 T2 scans and their reference annotations were used for external evaluation, not training. The reported run used the project's harmonised T2 inputs: the cohorts were standardised to a common spatial and slice representation for model input and evaluation. This project-level harmonisation is separate from the preprocessing already applied to the BraTS challenge release. See the [SURF benchmark protocol](https://github.com/HongyaoYang/Benchmarking_Brain_Anomaly_Detection/blob/main/docs/Experiment_Log_and_Protocol.md) for the cohort conventions, and use the historical run manifests for the exact settings of this ensemble. Original datasets are available from their providers, not from this repository.
 
 ## Recorded benchmark results
 
@@ -26,13 +21,22 @@ The figures show the **cDDPM-SparK five-fold ensemble, seed 2026**, evaluated on
 
 ![Patient-level performance distribution](figures/poster_03_patient_distribution.png)
 
-The recorded patient-macro AUPRC is **0.595**, macro AUROC **0.867**, pooled AUPRC **0.471**, and pooled AUROC **0.857**. The results are descriptive for this specific evaluation protocol; these figures do not establish clinical performance. No threshold-tuned Dice is claimed. The figure manifest states that metrics were not recomputed when the poster figures were produced.
+Pooled AUPRC was **0.471** and pooled AUROC was **0.857**. The historical figures use recorded metrics, not a new run. No threshold-tuned Dice or clinical validation is claimed.
 
 ## Qualitative predictions
 
 ![Three BraTS T2 examples showing inputs, reconstructions, anomaly maps and tumour reference contours](figures/poster_04_qualitative_cases.png)
 
 The three cases were selected at the 20th, 50th and 80th percentiles of patient-level residual AUPRC, respectively, to show a range of performance. Each row shows a T2 input slice, its reconstruction, the residual and native anomaly maps, and the tumour reference contour. Red contours are ground-truth annotations shown for visualisation after evaluation, not model predictions. Brighter map values indicate larger anomaly scores; they are not thresholded segmentation masks. The displayed AUPRC is patient-level, not a score calculated solely on the pictured slice.
+
+## Data sources and unified preprocessing
+
+- **IXI T2 (healthy reference scans):** [IXI — Information eXtraction from Images](https://brain-development.org/ixi-dataset/), an EPSRC-funded project (GR/S21533/02), with T2 downloads hosted by Imperial College London. Scans were acquired at Hammersmith Hospital, Guy’s Hospital and the Institute of Psychiatry in London. The source dataset is distributed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- **BraTS 2020 T2 (glioma scans and tumour annotations):** [MICCAI BraTS 2020 — official data page](https://www.med.upenn.edu/cbica/brats2020/data.html), hosted by the Center for Biomedical Image Computing and Analytics (CBICA) at the University of Pennsylvania. The scans and annotations come from multiple contributing institutions.
+
+**BraTS citations:** [Menze et al., 2015](https://doi.org/10.1109/TMI.2014.2377694); [Bakas et al., 2017](https://doi.org/10.1038/sdata.2017.117); [Bakas et al., 2018](https://arxiv.org/abs/1811.02629). The official data page also lists the [TCGA-GBM](https://doi.org/10.7937/K9/TCIA.2017.KLXWJJ1Q) and [TCGA-LGG](https://doi.org/10.7937/K9/TCIA.2017.GJQ7R0EF) data citations. We thank the dataset teams and contributing acquisition sites.
+
+**Our SURF workflow:** Healthy IXI T2 scans were used for training; BraTS 2020 T2 scans and their reference annotations were used for external evaluation, not training. The reported run used the project's harmonised T2 inputs: the cohorts were standardised to a common spatial and slice representation for model input and evaluation. This project-level harmonisation is separate from the preprocessing already applied to the BraTS challenge release. See the [SURF benchmark protocol](https://github.com/HongyaoYang/Benchmarking_Brain_Anomaly_Detection/blob/main/docs/Experiment_Log_and_Protocol.md) for the cohort conventions, and use the historical run manifests for the exact settings of this ensemble. Original datasets are available from their providers, not from this repository.
 
 ## Repository structure and provenance
 
