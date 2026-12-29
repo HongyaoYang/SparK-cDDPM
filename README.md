@@ -54,5 +54,5 @@ The source snapshot is a detached clean worktree. **The exact relationship betwe
 
 Datasets, trained checkpoints and per-patient predictions are not included. The source environment files provide starting points but may require site-specific dependencies, model resources and path changes. The HPC results used a healthy IXI training workflow and BraTS2020 T2 evaluation; consult the original source documentation and SURF run manifests for preprocessing, split, inference and evaluation details before attempting a rerun.
 
-The source is third-party material; check upstream attribution and licence terms before any public redistribution. This repository is a research snapshot, not a validated clinical tool.
+
 
