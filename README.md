@@ -7,6 +7,15 @@ This repository collects a cDDPM-SparK source snapshot and figures from the SURF
 
 ![SparK-cDDPM workflow](figures/spark_cddpm_workflow.svg)
 
+## Data sources and unified preprocessing
+
+- **IXI T2 (healthy reference scans):** [IXI — Information eXtraction from Images](https://brain-development.org/ixi-dataset/), an EPSRC-funded project (GR/S21533/02), with T2 downloads hosted by Imperial College London. Scans were acquired at Hammersmith Hospital, Guy’s Hospital and the Institute of Psychiatry in London. The source dataset is distributed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- **BraTS 2020 T2 (glioma scans and tumour annotations):** [MICCAI BraTS 2020 — official data page](https://www.med.upenn.edu/cbica/brats2020/data.html), hosted by the Center for Biomedical Image Computing and Analytics (CBICA) at the University of Pennsylvania. The scans and annotations come from multiple contributing institutions.
+
+**BraTS citations:** [Menze et al., 2015](https://doi.org/10.1109/TMI.2014.2377694); [Bakas et al., 2017](https://doi.org/10.1038/sdata.2017.117); [Bakas et al., 2018](https://arxiv.org/abs/1811.02629). The official data page also lists the [TCGA-GBM](https://doi.org/10.7937/K9/TCIA.2017.KLXWJJ1Q) and [TCGA-LGG](https://doi.org/10.7937/K9/TCIA.2017.GJQ7R0EF) data citations. We thank the dataset teams and contributing acquisition sites.
+
+**Our SURF workflow:** Healthy IXI T2 scans were used for training; BraTS 2020 T2 scans and their reference annotations were used for external evaluation, not training. The reported run used the project's harmonised T2 inputs: the cohorts were standardised to a common spatial and slice representation for model input and evaluation. This project-level harmonisation is separate from the preprocessing already applied to the BraTS challenge release. See the [SURF benchmark protocol](https://github.com/HongyaoYang/Benchmarking_Brain_Anomaly_Detection/blob/main/docs/Experiment_Log_and_Protocol.md) for the cohort conventions, and use the historical run manifests for the exact settings of this ensemble. Original datasets are available from their providers, not from this repository.
+
 ## Recorded benchmark results
 
 The figures show the **cDDPM-SparK five-fold ensemble, seed 2026**, evaluated on 369 BraTS2020 patients in the SURF benchmark. Scores are threshold-free pixel-level measures within the evaluation mask. Macro metrics average patient-level scores; pooled metrics aggregate pixels across patients. They answer different questions and are not interchangeable.
@@ -37,5 +46,5 @@ The source snapshot is a detached clean worktree. **The exact relationship betwe
 
 Datasets, trained checkpoints and per-patient predictions are not included. The source environment files provide starting points but may require site-specific dependencies, model resources and path changes. The HPC results used a healthy IXI training workflow and BraTS2020 T2 evaluation; consult the original source documentation and SURF run manifests for preprocessing, split, inference and evaluation details before attempting a rerun.
 
-The source is third-party material; check upstream attribution and licence terms before any public redistribution. This private repository is a research snapshot, not a validated clinical tool.
+The source is third-party material; check upstream attribution and licence terms before any public redistribution. This repository is a research snapshot, not a validated clinical tool.
 
